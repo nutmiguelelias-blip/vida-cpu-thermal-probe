@@ -1,0 +1,19 @@
+---
+name: VIDA CPU Thermal Probe
+author: Miguel Elias Flores
+description: Fixed work integer projections with one CPU thread and controlled idle intervals
+architecture: linux
+services:
+  vida-probe:
+    image: gcc:13.5.0-bookworm
+    entrypoint: tail -f /dev/null
+    setup-commands:
+      - command: g++ -std=c++17 -O3 -mavx2 -fno-fast-math -ffp-contract=off /tmp/repo/sonda.cpp -o /tmp/vida-probe
+flow:
+  - name: Fixed rate paired comparison
+    container: vida-probe
+    commands:
+      - type: console
+        command: timeout 1360 /tmp/vida-probe
+        log-stdout: true
+        read-notes-stdout: true
