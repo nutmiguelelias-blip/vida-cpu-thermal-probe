@@ -12,6 +12,6 @@ flow:
     container: vida9
     commands:
       - type: console
-        command: timeout 1580 bash /tmp/repo/sonda.sh serie 1
+        command: timeout 1580 bash /tmp/repo/sonda.sh serie 2
         log-stdout: true
         read-notes-stdout: true
