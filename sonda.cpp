@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: LicenseRef-MITNC-1.0
 // Copyright (c) 2026 Miguel Elías Flores
 // Ensayo de una sola variante. No accede a los sensores del anfitrión.
-#define VIDA_SOLO 4,128,4096,1,0,1,0
+#define VIDA_SOLO 4,16,4096,0,0,1,0
 #include "vida.hpp"
 #include <chrono>
 #include <iostream>
@@ -11,7 +11,7 @@
 #include <time.h>
 
 namespace {
-constexpr int FILAS = 512, K = 4096, SERIE = 1;
+constexpr int FILAS = 1024, K = 4096, SERIE = 2;
 constexpr vida::P alternativa{VIDA_SOLO};
 using Reloj = std::chrono::steady_clock;
 using namespace std::chrono;
