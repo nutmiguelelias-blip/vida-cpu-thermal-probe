@@ -1,0 +1,17 @@
+---
+name: VIDA CPU 9B shared prefix
+author: Miguel Elias Flores
+description: Complete public Qwen3.5 9B text inference with equal queries and prefix state comparison on CPU
+architecture: linux
+services:
+  vida9:
+    image: gcc:13.5.0-bookworm
+    entrypoint: tail -f /dev/null
+flow:
+  - name: Paired Qwen3.5 9B CPU inference
+    container: vida9
+    commands:
+      - type: console
+        command: timeout 1580 bash /tmp/repo/sonda.sh serie 1
+        log-stdout: true
+        read-notes-stdout: true
