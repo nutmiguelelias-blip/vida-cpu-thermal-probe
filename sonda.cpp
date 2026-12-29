@@ -11,7 +11,7 @@
 #include <time.h>
 
 namespace {
-constexpr int FILAS = 1024, K = 4096, SERIE = 2;
+constexpr int FILAS = 4096, K = 4096, SERIE = 3;
 constexpr vida::P alternativa{VIDA_SOLO};
 using Reloj = std::chrono::steady_clock;
 using namespace std::chrono;
